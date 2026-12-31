@@ -8,3 +8,10 @@ for(const c of cars){
  assert(/^[\w-]+\.(jpg|png)$/.test(c.image)&&fs.statSync(__dirname+'/photos/'+c.image).size>10000)
 }
 console.log(cars.length+' entries OK')
+const results=JSON.parse(fs.readFileSync(__dirname+'/results.js','utf8').trim().replace(/^const results = /,'').replace(/;$/,''))
+assert.deepEqual(results.map(x=>+x.year), Array.from({length:104},(_,i)=>1923+i).filter(y=>y!==1936&&(y<1940||y>1948)))
+for(const row of results) for(const k of ['team','drivers','car','source'])assert(row[k]?.trim(),row.year+' '+k)
+const hashes=cars.map(c=>require('node:crypto').createHash('sha256').update(fs.readFileSync(__dirname+'/photos/'+c.image)).digest('hex'))
+assert.equal(new Set(hashes).size,cars.length,'重复照片')
+assert(cars.some(c=>c.name==='P34'&&c.hall==='F1 实验室'))
+console.log(results.length+' winners OK')

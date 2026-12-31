@@ -5,7 +5,7 @@
 3. 可按以下字段填写。请替换所有示例值。
 
 ```json
-{"id":101,"hall":"日本改装","brand":"厂牌","name":"车型和版本","image":"sample.jpg","body":"改动与用途","detail":"观察位置","credit":"作者 · CC BY 4.0 · 原图缩小","url":"https://example.org/photo","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","reference":"https://example.org/spec"}
+{"id":230,"hall":"日本改装","brand":"厂牌","name":"车型和版本","image":"sample.jpg","body":"改动与用途","detail":"观察位置","credit":"作者 · CC BY 4.0 · 原图缩小","url":"https://example.org/photo","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","reference":"https://example.org/spec"}
 ```
 
 ## 正侧图约定
